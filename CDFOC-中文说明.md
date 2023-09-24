@@ -1,7 +1,7 @@
 ![cdfoc_v4](https://github.com/dukelec/cdfoc/assets/4454365/872c4a95-541d-4c2d-bb93-d09ba91659cc)
-Sockets: RS-485: molex 5264 (4 pin x 2), motor: molex 5264 (3 pin), sensor: sh1.0 (10 pin)
+插头型号: RS-485: molex 5264 (4 pin x 2), motor: molex 5264 (3 pin), sensor: sh1.0 (10 pin)
 
-Download this project:
+下载此项目：
 ```
 git clone --recurse-submodules https://github.com/dukelec/cdfoc
 ```
@@ -9,23 +9,22 @@ git clone --recurse-submodules https://github.com/dukelec/cdfoc
 ![cdfoc_motor](https://github.com/dukelec/cdfoc/assets/4454365/e7967841-ec13-45f5-a47a-a3401c0ec97f)
 
 
-## GUI Tool
+## GUI 工具
 
-CDBUS GUI Tool: https://github.com/dukelec/cdbus_gui
+CDBUS GUI 工具: https://github.com/dukelec/cdbus_gui
 
-After power on, first write 5 to `state`, then write the target position to `tc_pos`, then the motor will rotate.
+接通电源后，先向 `state` 写入 5，然后向 `tc_pos` 写入目标位置，电机就会转动。
 
 ![cdbus_gui](https://github.com/dukelec/cdfoc/assets/4454365/dbd20b82-21f3-459c-840f-d304a5861941)
 
-After modifying the configuration, write 1 to `save_conf` to save the configuration to flash.  
-If you need to restore the default configuration, change `magic_code` to another value and save it to flash. Then reapply power.
+修改配置后，往 `save_conf` 写 1 保存配置到 flash。  
+如果需要恢复默认配置，修改 `magic_code` 为其它值，保存到 flash，然后重新上电即可。
 
-
-Plots:
+波形调试：
 
 ![plot](https://github.com/dukelec/cdfoc/assets/4454365/b8b988fe-8f74-4dad-b1a8-e43882bc9efb)
 
-## Protocol
+## 通讯协议
 
 除了寄存器列表有区别，协议本身和 CDSTEP 相同，请参见：https://github.com/dukelec/cdstep
 

@@ -22,7 +22,7 @@ CDBUS GUI 工具: https://github.com/dukelec/cdbus_gui
 Serial 第二个输入框是目标波特率，使用 cdbus bridge 的时候，这里的波特率会被忽略，真实的波特率需要在 cdbus bridge 的配置页面进行配置。
 （之所以要单独配置 cdbus bridge 的波特率，是因为 cdbus 支持双速率，而传统的波特率设置只能设置单一的波特率。）
 
-使用 cdbus bridge 的时候，波特率设置为一个特殊值 `0xcdcd`，可以让 bridge 进入配置模式，按照上图，打开 Devices 下面第一个 Open Window 即可配置 bridge。
+使用 cdbus bridge 的时候，此处波特率设置为一个特殊值 `0xcdcd`，可以让 bridge 进入配置模式，按照上图，打开 Devices 下面第一个 Open Window 即可配置 bridge。
 如果设置的是其它值，无论是 115200 还是 0xcdcc，bridge 都会进入透传模式（透传的前提是数据包符合 cdbus 帧定义）。
 
 bridge 在透传模式下，打开 Devices 下面第二个 Open Window，即可进入 cdfoc 电机的配置页面。

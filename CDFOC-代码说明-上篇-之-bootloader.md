@@ -33,6 +33,8 @@ cdnet 目录是 cdnet 协议的一个 c 语言的库，除了包含 cdnet 协议
 
 dev 目录下的 cdbus.h 头文件包含了 cdbus frame 数据帧的定义，以及包含了不同 cdbus 硬件的驱动通用接口。
 
-cd_frame_t 开头第一个成员 `list_node_t node` 是一个链表数据对象，这里使用了 container_of 这个核心技术（同样来自 linux 内核），这个技术可以通过一个 struct 内部的成员的指针，反推出母体 struct 的指针。这也是用 c 写面向对象程序的核心所在。（如果这个成员是在 struct 开头，其实成员指针和 struct 指针是相同地址。）
+cd_frame_t 开头第一个成员 `list_node_t node` 是一个链表数据对象，这里使用了 container_of 这个核心技术（同样来自 linux 内核），这个技术可以通过一个 struct 内部的成员的指针，反推出所在 struct 的指针。这也是用 c 写面向对象程序的核心所在。（如果这个成员是在 struct 开头，其实成员指针和 struct 指针是相同地址，编译器也会自动优化，不会有多余 cpu 开销。）
+
+cdbus.h 中的 cd_dev_t 也是上述面向对象编程的体现，cd_dev_t 是基类，不同的 cdbus 硬件驱动基于它派生出各自的派生类，譬如 cdctl.h 中的 cdctl_dev_t 包含 cd_dev_t 成员，上层程序通过通用的基类 cd_dev_t 的成员函数访问实际的驱动程序，驱动程序中定义的相关函数，譬如 cdctl.c 中的 cdctl_get_free_frame 函数开头，把基类对象 cd_dev_t 转换为派生类对象 cdctl_dev_t，然后再执行 cdctl.c 驱动的相关具体事务。
 
 未完待续。。。

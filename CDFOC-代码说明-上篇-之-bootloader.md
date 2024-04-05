@@ -31,3 +31,8 @@ cdnet 目录是 cdnet 协议的一个 c 语言的库，除了包含 cdnet 协议
 
 子目录 dev 目录下有 cdbus 的一些驱动，包含普通 uart 和 cdctl 专用硬件控制器，后者有两个版本，一个是 mcu 阻塞查询控制器状态以及收发数据包，而带 _it 的版本是非阻塞中断和 spi dma 配合的方式（_it 是中断的缩写）。bootloader 使用的是阻塞的版本，因为不需要运行其它任务，且要让 bootloader 保持简洁小巧。
 
+dev 目录下的 cdbus.h 头文件包含了 cdbus frame 数据帧的定义，以及包含了不同 cdbus 硬件的驱动通用接口。
+
+cd_frame_t 开头第一个成员 `list_node_t node` 是一个链表数据对象，这里使用了 container_of 这个核心技术（同样来自 linux 内核），这个技术可以通过一个 struct 内部的成员的指针，反推出母体 struct 的指针。这也是用 c 写面向对象程序的核心所在。（如果这个成员是在 struct 开头，其实成员指针和 struct 指针是相同地址。）
+
+未完待续。。。

@@ -81,5 +81,5 @@ sen_i_sq sen_i_sd 通过 pid（正常运转模式）追随后，得到 cal_i_sq 
 在转换成 pwm 值之前，我们做了一次限幅，计算 i_alpha 和 i_beta 平方和再开根号，再等比例缩放 i_alpha 和 i_beta，避免 pwm 输出超限。  
 （这里算法有问题，正常超限的话，应该降低 cal_i_sq，不能降低 cal_i_sd. 有待优化。）
 
-转换成 pwm 值后，我们计算了一下 out_mid，并让 pwm 值减去这个偏移。目的是让输出的三相电电压幅值最大化。生成 svpwm 波形。
+转换成 pwm 值后，我们计算了一下 out_mid，并让 pwm 值减去这个偏移。目的是让输出的三相电压幅值最大化。生成 svpwm 波形。
 

@@ -15,7 +15,7 @@ pwm ch5 和 ch4 分别控制 adc 采样触发和编码器 spi 读取的触发，
 
 pwm ch5 下降沿的时候，会输出 OC5REF 信号，这个信号在 tim1 的设置里面连接到 TRGO2 输出。  
 而 adc1 和 adc2 设置为 联合采样，其中 injected 采样的触发条件设置为 `Timer 1 Trigger Out event2`, 也就是刚提到的 TRGO2 信号。  
-这样以来，每当 ch5 下降沿的时候，adc1 和 adc2 就会安装各自 injected 模式配置好的通道和参数进行采样，采集到的即为电机的两路电流信号，另一路由采集到的两路计算得来。  
+这样以来，每当 ch5 下降沿的时候，adc1 和 adc2 就会按照各自 injected 模式配置好的通道和参数进行采样，采集到的即为电机的两路电流信号，另一路由采集到的两路计算得来。  
 adc injected 采样完成会产生中断，中断服务函数是 app_motor.c 中的 HAL_ADCEx_InjectedConvCpltCallback，也是我们 foc 控制最核心的部分。  
 
 pwm ch4 我们在 app_main 初始化函数里面同时开启了 ch4 的 中断和 dma，ch4 下降沿的时候，先自动通过 dma 下拉编码器 spi 的 cs 脚，让编码器的数据锁存不变化。  

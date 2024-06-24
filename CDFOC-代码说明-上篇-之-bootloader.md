@@ -24,6 +24,8 @@ bootloader 工程位于 mdrv_bl 目录下，是一个独立的工程。
 ### cdnet
 
 cdnet 本身是一个面向 cdbus 的可选的上层协议，中文说明见：https://github.com/dukelec/cdnet/wiki/CDNET-协议中文版  
+命令示范见：https:github.com/dukelec/cdnet/wiki/CDNET-协议简介及示范  
+
 cdnet 目录是 cdnet 协议的一个 c 语言的库，除了包含 cdnet 协议本身，还包含 cdbus 协议的相关内容，以及一些通用的功能，譬如链表的实现。
 
 子目录 arch 下用到 stm32 下的一个头文件 arch_wrapper.h, 其中包含了一些基础的封装，譬如 gpio、spi、i2c、systick，为了方便跨平台移植。  
@@ -36,5 +38,24 @@ dev 目录下的 cdbus.h 头文件包含了 cdbus frame 数据帧的定义，以
 cd_frame_t 开头第一个成员 `list_node_t node` 是一个链表数据对象，这里使用了 container_of 这个核心技术（同样来自 linux 内核），这个技术可以通过一个 struct 内部的成员的指针，反推出所在 struct 的指针。这也是用 c 写面向对象程序的核心所在。（如果这个成员是在 struct 开头，其实成员指针和 struct 指针是相同地址，编译器也会自动优化，不会有多余 cpu 开销。）
 
 cdbus.h 中的 cd_dev_t 也是上述面向对象编程的体现，cd_dev_t 是基类，不同的 cdbus 硬件驱动基于它派生出各自的派生类，譬如 cdctl.h 中的 cdctl_dev_t 包含 cd_dev_t 成员，上层程序通过通用的基类 cd_dev_t 的成员函数访问实际的驱动程序，驱动程序中定义的相关函数，譬如 cdctl.c 中的 cdctl_get_free_frame 函数开头，把基类对象 cd_dev_t 转换为派生类对象 cdctl_dev_t，然后再执行 cdctl.c 驱动的相关具体事务。
+
+
+### usr
+
+#### app_main.c
+
+这里面同名函数 app_main 是我们的入口函数，从 cube 自动生成的 main 函数结尾处跳转过来。
+
+while true 循环里面，把 2 秒钟平均划分了 2 段 1 秒钟的时间，前 1 秒钟默认使用 115200 波特率，后 1 秒使用用户设置的波特率。
+
+如果用户设置的波特率不是 115200，那么前 1 秒如果使用 115200 输出一些打印信息，那么会干扰到总线的正常通讯，所以第 1 秒钟保持静默。
+
+无论是第 1 秒还是第 2 秒，只要收到主机发来的保持命令（csa 写寄存器 keep_in_bl），就会停下来，继续等待主机升级等命令。
+
+否则 2 秒钟总时间到了，就会自动跳转到 app 固件执行。目前不检查 app 固件是否存在，直接跳转。
+
+#### app_main.h
+
+
 
 未完待续。。。

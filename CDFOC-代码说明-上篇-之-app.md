@@ -24,7 +24,7 @@ pwm ch4 我们在 app_main 初始化函数里面同时开启了 ch4 的 中断�
 HAL_ADCEx_InjectedConvCpltCallback 函数开头，会软件拉高 spi 的 cs 片选，然后读取 spi 读到的编码器数据，函数结尾的时候再读一次，如果两次不一致，表示首次读编码器的时候，spi dma 还没结束，数据不是最新的，需要调整 ch4 和 ch5 的 duty 设置，确保首次读到的编码器数据是最新的。此函数结尾，会调用 encoder_isr_prepare 为下一次读编码器做好准备。
 
 如果当前为电机使能状态，HAL_ADCEx_InjectedConvCpltCallback 会通过 HAL_ADCEx_InjectedGetValue 读取采集到的 adc1 和 adc2 的数据。  
-然后通过当前 adc_sel 设置，分配读到的 adc 值到相应的 ia ib ic 中的两者，3 者相加为 0 可以推算另一个的值。  
+然后通过当前 adc_sel 设置，分配读到的 adc 值到相应的 ia ib ic 中的两者，3 者相加为 0 可以推算剩下一路的值。  
 
 既然单次只需要采集 2 路电流，另一路电流可以算出来，为何还要搞 3 路电流采样？  
 因为当某一路 pwm 输出接近甚至达到 100% 的时候，采集该路电流会有很大的干扰（因为 pwm 刚切换，隔的时间太短，电流还没稳定下拉，pwm 切换的噪音也会干扰到 adc 采样）。  

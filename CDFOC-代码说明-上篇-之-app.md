@@ -43,3 +43,43 @@ HAL_ADCEx_InjectedConvCpltCallback 开头先读了编码器的值，然后做了
 如果检测到错的编码器数据，则通过历史数据推算新的数据。
 
 
+FOC 核心算法如下，先把 ia ib 转换成 i_alpha 和 i_beta:
+
+```
+        float i_alpha = ia;
+        float i_beta = (ia + ib * 2) / 1.732050808f; // √3
+```
+再继续转换成 i_sq 和 i_sd:
+```
+        csa.sen_i_sq = -i_alpha * sin_sen_angle_elec + i_beta * cos_sen_angle_elec;
+        csa.sen_i_sd = i_alpha * cos_sen_angle_elec + i_beta * sin_sen_angle_elec;
+```
+这里的 sin_sen_angle_elec 和 cos_sen_angle_elec 是提前计算出数据，避免重复计算，减轻 cpu 计算压力。  
+如果需要进一步优化，此处可以换成 sin 和 cos 查表，甚至是换成不使用 float 的整数计算。  
+这里 angle_elec 是电角度的意思，电角度是编码器机械角度减去校准的偏移后，除以电机 poles 数得到。
+
+电机 poles 数的判断方法：电机和驱动板断开，使用数字电源，恒流给电机线圈任意两根线通电，电流适当，用手转动电机，看电机跳几次回到原处。跳几次即为几 poles.  
+不断开驱动板，为驱动板设置合适的 cali_current 电流值，再设置 state 为 1，也可以进行相同的测试。
+
+sen_i_sq sen_i_sd 前面的 sen_ 是传感器的缩写，表示数据是传感器检测到的实际值。  
+后续通过 2 个电流 pid 让实际值追随目标值，其中，正常运转时的 i_sd 目标值为 0，i_sq 的目标值为 csa.cal_current 设定的值。
+
+开环拖拽模式下，通常反过来，i_sq 目标设置为 0，i_sd 目标为非 0 值。不过我们依然是让 i_sd 为 0，i_sq 为非 0.  
+两种做法会影响相位差，校准模式下，加减这个相位角度差就行了。
+
+sen_i_sq sen_i_sd 通过 pid（正常运转模式）追随后，得到 cal_i_sq cal_i_sd，这里的 cal_ 是计算的意思，表示这个数据是计算得来的。
+
+继续再转换成 i_alpha 和 i_beta，和之前的不同，这次是输出，因为是临时变量，所以就没有在前面增加 cal_ 等名称。
+
+最后生成 pwm 输出值：
+```
+        out_pwm_u = lroundf(i_alpha);
+        out_pwm_v = lroundf(-i_alpha / 2 + i_beta * 0.866025404f); // (√3÷2)
+        out_pwm_w = -out_pwm_u - out_pwm_v;
+```
+
+在转换成 pwm 值之前，我们做了一次限幅，计算 i_alpha 和 i_beta 平方和再开根号，再等比例缩放 i_alpha 和 i_beta，避免 pwm 输出超限。  
+（这里算法有问题，正常超限的话，应该降低 cal_i_sq，不能降低 cal_i_sd. 有待优化。）
+
+转换成 pwm 值后，我们计算了一下 out_mid，并让 pwm 值减去这个偏移。目的是让输出的三相电电压幅值最大化。生成 svpwm 波形。
+

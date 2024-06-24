@@ -56,6 +56,24 @@ while true 循环里面，把 2 秒钟平均划分了 2 段 1 秒钟的时间，
 
 #### app_main.h
 
+开头有 csa_t 的定义，以及它的两个实例 csa 和 csa_dft，这是用于寄存器读写的配置和状态表。
 
+csa_dft 的内容是存放初始值，即便用户修改了参数，依然可以读取初始值用做参考。
 
-未完待续。。。
+配置表开头有一个 conf_ver 版本信息，高字节的大版本号，低字节是小版本号，bootloader 只判断大版本号一致即可使用该配置表。
+
+#### cd_config.h
+
+这是用来配置 cdnet 库的一个配置文件，cdnet 库编译的时候，会通过编译工具查找并引用这个头文件。
+
+#### debug_config.h
+
+这里存放的是真实串口调试打印的底层接口实现。被 cdnet/utils/cd_debug(_uart).c 调用。
+
+#### config.c
+
+这里是读写 flash 的实现。
+
+#### common_services.c
+
+这里是 cdnet 的相关端口的具体实现，包含设备信息读取、配置表读写、flash 擦除和读写。

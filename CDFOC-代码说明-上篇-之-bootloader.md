@@ -24,7 +24,7 @@ bootloader 工程位于 mdrv_bl 目录下，是一个独立的工程。
 ### cdnet
 
 cdnet 本身是一个面向 cdbus 的可选的上层协议，中文说明见：https://github.com/dukelec/cdnet/wiki/CDNET-协议中文版  
-命令示范见：https:github.com/dukelec/cdnet/wiki/CDNET-协议简介及示范  
+命令示范见：https://github.com/dukelec/cdnet/wiki/CDNET-协议简介及示范  
 
 cdnet 目录是 cdnet 协议的一个 c 语言的库，除了包含 cdnet 协议本身，还包含 cdbus 协议的相关内容，以及一些通用的功能，譬如链表的实现。
 

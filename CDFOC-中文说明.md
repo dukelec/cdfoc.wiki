@@ -10,6 +10,12 @@ git clone --recurse-submodules https://github.com/dukelec/cdfoc
 ![cdfoc_motor](https://github.com/dukelec/cdfoc/assets/4454365/e7967841-ec13-45f5-a47a-a3401c0ec97f)
 
 
+## Block Diagram
+
+![block_diagram](https://github.com/dukelec/cdfoc/assets/4454365/ede7e2da-c2dd-4f41-bd45-232a643dc4d8)
+
+
+
 ## GUI 工具
 
 CDBUS GUI 工具: https://github.com/dukelec/cdbus_gui

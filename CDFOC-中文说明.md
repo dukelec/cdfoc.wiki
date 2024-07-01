@@ -7,8 +7,6 @@
 git clone --recurse-submodules https://github.com/dukelec/cdfoc
 ```
 
-注意！请使用 cd43e60e 版本代码，stm32cubemx 升级后生成的最新代码发现有问题，正在查。
-
 ![cdfoc_motor](https://github.com/dukelec/cdfoc/assets/4454365/e7967841-ec13-45f5-a47a-a3401c0ec97f)
 
 

@@ -3,4 +3,5 @@
 
 Please remove `__not.zip` of the file name.
 
-TODO for next version: add pull-down resistor for DRV_EN pin.
+TODO for next version:
+ - Using INLx for driver enable control (add external pull down resistor), not use pin 33 anymore (connect to 3.3v directly).

@@ -12,7 +12,7 @@ git clone --recurse-submodules https://github.com/dukelec/cdfoc
 
 ## 功能框图
 
-![block_diagram](https://github.com/dukelec/cdfoc/assets/4454365/ede7e2da-c2dd-4f41-bd45-232a643dc4d8)
+![block_diagram](https://github.com/user-attachments/assets/1f17d315-768c-4795-8cf7-e3065d42145d)
 
 
 ## GUI 工具

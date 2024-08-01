@@ -86,6 +86,8 @@ sen_i_sq sen_i_sd 通过 pid（正常运转模式）追随后，得到 cal_i_sq 
 
 加减速代码说明参见：https://github.com/dukelec/cdstep/wiki/CDSTEP-代码说明
 
+svpwm 说明参见：https://blog.d-l.io/svpwm-cn
+
 
 ### FOC 感悟
 

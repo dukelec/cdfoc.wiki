@@ -129,10 +129,10 @@ bridge 在透传模式下，打开 Devices 下面第二个 Open Window，即可�
 
 完整的回复包为：
 ```
-fe 00 01  60  crc_l crc_h
+fe 00 01  40  crc_l crc_h
 ```
 
-其中 `0x60` 表示没有错误，更多内容请参见 CDSTEP 和 CDNET 的说明。
+其中 `0x40` 表示没有错误，更多内容请参见 CDSTEP 和 CDNET 的说明。
 
 
 ### 快速读写命令
@@ -160,7 +160,7 @@ fe 00 01  60  crc_l crc_h
 
 以上三个命令的返回数据示范：
 ```
-fe 00 0b  60  xx xx xx xx yy yy yy yy  crc_l crc_h
+fe 00 0b  40  xx xx xx xx yy yy yy yy  crc_l crc_h
 ```
 
-其中 `0x60` 表示没有错误，`xx` 和 `yy` 是 `qxchg_ret` 定义的返回 `cal_pos` 等 8 字节数据。
+其中 `0x40` 表示没有错误，`xx` 和 `yy` 是 `qxchg_ret` 定义的返回 `cal_pos` 等 8 字节数据。

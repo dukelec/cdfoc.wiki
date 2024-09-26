@@ -164,3 +164,12 @@ fe 00 0b  40  xx xx xx xx yy yy yy yy  crc_l crc_h
 ```
 
 其中 `0x40` 表示没有错误，`xx` 和 `yy` 是 `qxchg_ret` 定义的返回 `cal_pos` 等 8 字节数据。
+
+
+## 连接 SWD 调试器 和 串口调试
+
+![img_v3_02et_3980b339-e4c9-4fa5-bed3-2254a76f318g](https://github.com/user-attachments/assets/82fc3301-9ba1-47a0-96f0-30148bad7f94)
+
+如图，不用焊接，歪一点别住即可
+
+一般使用 485 接口调试即可，很少需要使用 SWD 口调试器 和 串口调试

@@ -9,7 +9,8 @@
 
 ### 关于编译环境：  
 Makefile 工程可以方便用户简化开发环境的搭建，因为 IDE 有很多家，我如果选择其中一家，只能方便一部分用户，而给其余的用户带来不便。  
-而 Makefile 工程编译方便，且是跨平台的，只需要在 Arm 官方网站的 "GNU Arm Embedded Toolchain Downloads" 页面下载您系统相应版本的 `gcc-arm-none-eabi`， 然后安装 make 工具，最后敲一下 make 命令，固件就编译好了。  
+而 Makefile 工程编译方便，且是跨平台的，只需要在 Arm 官方网站下载您系统相应版本的 `gcc-arm-none-eabi`， 然后安装 make 工具，最后敲一下 make 命令，固件就编译好了。  
+(下载地址： https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads ，选择版本： AArch32 bare-metal target (arm-none-eabi))  
 而且学习 makefile 和 gcc 知识对上位机等其它程序开发，以及对后续学习嵌入式 linux 也有帮助。  
 能使用 linux 为主系统环境则更加理想，10 年 linux 使用经验和 10 年 windows 使用经验哪个更有价值我不用多说。  
 如果您还是想使用其它 IDE 开发环境，可以参考这篇文章：https://github.com/dukelec/cdstep/wiki/改用-Keil-MDK-编译工程

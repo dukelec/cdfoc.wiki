@@ -69,7 +69,7 @@ csa_dft 的内容是存放初始值，即便用户修改了 csa 参数，依然�
 
 #### debug_config.h
 
-这里存放的是真实串口调试打印的底层接口实现。被 cdnet/utils/cd_debug(_uart).c 调用。
+这里存放的是串口调试打印的发送函数。
 
 #### config.c
 

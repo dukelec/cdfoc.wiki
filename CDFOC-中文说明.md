@@ -4,7 +4,7 @@
 
 下载此项目：
 ```
-git clone --recurse-submodules https://github.com/dukelec/cdfoc
+git clone --recursive https://github.com/dukelec/cdfoc
 ```
 
 ![cdfoc_motor](https://github.com/dukelec/cdfoc/assets/4454365/e7967841-ec13-45f5-a47a-a3401c0ec97f)
@@ -124,15 +124,15 @@ bridge 在透传模式下，打开 Devices 下面第二个 Open Window，即可�
 完整的包含 CRC 的命令为（主机地址默认为 `0`，电机地址默认为 `0xfe`，第 3 字节为数据长度，最后两个字节为 CRC，同 Modbus CRC）：
 
 ```
-00 fe 05  05 20  40 02  05  58 e6
+00 fe 06  40 05  20  40 02  05  eb 8f
 ```
 
 完整的回复包为：
 ```
-fe 00 01  40  crc_l crc_h
+fe 00 03  05 40  00  crc_l crc_h
 ```
 
-其中 `0x40` 表示没有错误，更多内容请参见 CDSTEP 和 CDNET 的说明。
+其中 `0x00` 表示没有错误，更多内容请参见 CDSTEP 和 CDNET 的说明。
 
 
 ### 快速读写命令
@@ -143,27 +143,27 @@ fe 00 01  40  crc_l crc_h
 
 运行到 0 度，含 CRC 的完整命令：
 ```
-00 fe 06  06 20  00 00 00 00  63 99
+00 fe 07  40 06  20  00 00 00 00  b9 e0
 ```
 
 运行到 180 度，含 CRC 的完整命令：  
 （一圈 0x10000 个单位，180 度为 0x8000）
 
 ```
-00 fe 06  06 20  00 80 00 00  62 71
+00 fe 07  40 06  20  00 80 00 00  b8 08
 ```
 
 运行到第 5 圈的位置，同时发送速度值（0x00140000 编码器单位/秒，或 14 圈每秒），含 CRC 的完整命令：
 ```
-00 fe 0a  06 20  00 00 05 00  00 00 14 00  fe 6e
+00 fe 0b  40 06  20  00 00 05 00  00 00 14 00  3b ef
 ```
 
 以上三个命令的返回数据示范：
 ```
-fe 00 0b  40  xx xx xx xx yy yy yy yy  crc_l crc_h
+fe 00 0b  06 40  00  xx xx xx xx yy yy yy yy  crc_l crc_h
 ```
 
-其中 `0x40` 表示没有错误，`xx` 和 `yy` 是 `qxchg_ret` 定义的返回 `cal_pos` 等 8 字节数据。
+其中 `0x00` 表示没有错误，`xx` 和 `yy` 是 `qxchg_ret` 定义的返回 `cal_pos` 等 8 字节数据。
 
 
 ## 连接 SWD 调试器 和 串口调试

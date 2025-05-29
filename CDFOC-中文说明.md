@@ -10,6 +10,27 @@ git clone --recursive https://github.com/dukelec/cdfoc
 ![cdfoc_motor](https://github.com/dukelec/cdfoc/assets/4454365/e7967841-ec13-45f5-a47a-a3401c0ec97f)
 
 
+## 协议
+
+CDFOC 是一款 FOC 开源电机控制器，通过 RS485 接口进行通信。
+ - 默认波特率：115200 bps
+ - 最大速度：50 Mbps
+ - 默认地址：0xfe
+
+底层协议为CDBUS，帧格式如下：
+```
+src, dst, len, [payload], crc_l, crc_h
+```
+
+每帧包含一个 3 字节的帧头、一个可变长度的用户数据和一个 2 字节的 CRC（与 Modbus CRC 相同）。  
+有关 CDBUS 协议的更多信息，请参阅：
+ - https://cdbus.org/
+
+Payload 采用 CDNET 协议进行编码，详细信息请参考：
+ - [CDNET 协议中文版](https://github.com/dukelec/cdnet/wiki/CDNET-%E5%8D%8F%E8%AE%AE%E4%B8%AD%E6%96%87%E7%89%88)
+ - [CDNET 协议简介及示范](https://github.com/dukelec/cdnet/wiki/CDNET-%E5%8D%8F%E8%AE%AE%E7%AE%80%E4%BB%8B%E5%8F%8A%E7%A4%BA%E8%8C%83)
+
+
 ## 功能框图
 
 ![block_diagram](https://github.com/user-attachments/assets/1f17d315-768c-4795-8cf7-e3065d42145d)
@@ -44,10 +65,6 @@ bridge 在透传模式下，打开 Devices 下面第二个 Open Window，即可�
 波形调试：
 
 ![plot](https://github.com/dukelec/cdfoc/assets/4454365/b8b988fe-8f74-4dad-b1a8-e43882bc9efb)
-
-## 通讯协议
-
-除了寄存器列表有区别，协议本身和 CDSTEP 相同，请参见：https://github.com/dukelec/cdstep
 
 
 ## 操作方法
@@ -143,27 +160,27 @@ fe 00 03  05 40  00  crc_l crc_h
 
 运行到 0 度，含 CRC 的完整命令：
 ```
-00 fe 07  40 06  20  00 00 00 00  b9 e0
+00 fe 06  40 06  00 00 00 00  64 f8
 ```
 
 运行到 180 度，含 CRC 的完整命令：  
 （一圈 0x10000 个单位，180 度为 0x8000）
 
 ```
-00 fe 07  40 06  20  00 80 00 00  b8 08
+00 fe 06  40 06  00 80 00 00  65 10
 ```
 
 运行到第 5 圈的位置，同时发送速度值（0x00140000 编码器单位/秒，或 14 圈每秒），含 CRC 的完整命令：
 ```
-00 fe 0b  40 06  20  00 00 05 00  00 00 14 00  3b ef
+00 fe 0a  40 06  00 00 05 00  00 00 14 00  ae c4
 ```
 
 以上三个命令的返回数据示范：
 ```
-fe 00 0b  06 40  00  xx xx xx xx yy yy yy yy  crc_l crc_h
+fe 00 0a  06 40  xx xx xx xx yy yy yy yy  crc_l crc_h
 ```
 
-其中 `0x00` 表示没有错误，`xx` 和 `yy` 是 `qxchg_ret` 定义的返回 `cal_pos` 等 8 字节数据。
+其中 `xx` 和 `yy` 是 `qxchg_ret` 定义的返回 `cal_pos` 等 8 字节数据。
 
 
 ## 连接 SWD 调试器 和 串口调试

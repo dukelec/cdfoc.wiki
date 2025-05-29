@@ -42,7 +42,7 @@ CDBUS GUI 工具: https://github.com/dukelec/cdbus_gui
 
 接通电源后，先向 `state` 写入 5，然后向 `tc_pos` 写入目标位置，电机就会转动。
 
-![cdbus_gui](https://github.com/dukelec/cdfoc/assets/4454365/dbd20b82-21f3-459c-840f-d304a5861941)
+![cdbus_gui](https://github.com/user-attachments/assets/32904800-97ec-428f-910f-d9fec0b2ab1d)
 
 修改配置后，往 `save_conf` 写 1 保存配置到 flash。  
 如果需要恢复默认配置，修改 `magic_code` 为其它值，保存到 flash，然后重新上电即可。

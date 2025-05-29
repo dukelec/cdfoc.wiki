@@ -40,21 +40,6 @@ Payload 采用 CDNET 协议进行编码，详细信息请参考：
 
 CDBUS GUI 工具: https://github.com/dukelec/cdbus_gui
 
-![cdbus_gui_index](https://github.com/dukelec/cdfoc/assets/4454365/ad4b7a4d-0d03-4422-b547-e0949ace374f)
-
-打开 CDBUS GUI 主页面后，在 Serial 第一个输入框输入 Available 列表中的目标串口字符串（COMx 或者 ttyACMx）。
-（也可以是 0483:5740 等任何可以区分串口的字符串片段。）
-
-Serial 第二个输入框是目标波特率，使用 cdbus bridge 的时候，这里的波特率会被忽略，真实的波特率需要在 cdbus bridge 的配置页面进行配置。
-（之所以要单独配置 cdbus bridge 的波特率，是因为 cdbus 支持双速率，而传统的波特率设置只能设置单一的波特率。）
-
-使用 cdbus bridge 的时候，此处波特率设置为一个特殊值 `0xcdcd`，可以让 bridge 进入配置模式，按照上图，打开 Devices 下面第一个 Open Window 即可配置 bridge。
-如果设置的是其它值，无论是 115200 还是 0xcdcc，bridge 都会进入透传模式（透传的前提是数据包符合 cdbus 帧定义）。
-
-bridge 在透传模式下，打开 Devices 下面第二个 Open Window，即可进入 cdfoc 电机的配置页面。
-（同一个地址只能打开一个页面，如果之前有打开 bridge 配置页面，要先关闭。）
-
-
 接通电源后，先向 `state` 写入 5，然后向 `tc_pos` 写入目标位置，电机就会转动。
 
 ![cdbus_gui](https://github.com/dukelec/cdfoc/assets/4454365/dbd20b82-21f3-459c-840f-d304a5861941)

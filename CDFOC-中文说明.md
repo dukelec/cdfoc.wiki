@@ -33,7 +33,7 @@ Payload 采用 CDNET 协议进行编码，详细信息请参考：
 
 ## 功能框图
 
-![block_diagram](https://github.com/user-attachments/assets/1f17d315-768c-4795-8cf7-e3065d42145d)
+<img width="933" height="1172" alt="block_diagram" src="https://github.com/user-attachments/assets/c013edab-84e0-4fba-bbde-412d65afd239" />
 
 
 ## GUI 工具

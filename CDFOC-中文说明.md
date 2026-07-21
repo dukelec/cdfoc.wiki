@@ -55,7 +55,7 @@ CDBUS GUI 工具: https://github.com/dukelec/cdbus_gui
 
 ## 操作方法
 
-### 校准编码器
+### 校准编码器（可忽略，出厂已校准）
 
 `dbg_en` 写 1，确保可以在 GUI 界面看到调试打印。
 

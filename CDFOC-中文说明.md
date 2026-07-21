@@ -72,6 +72,8 @@ CDBUS GUI 工具: https://github.com/dukelec/cdbus_gui
 
 写 1 至 `state` 进入电压开环模式，然后写 `tgt_vq` 和 `tgt_vd` 设置输出电压。
 
+用于校准和调试，正常不使用此模式。
+
 
 ### 力矩模式（state = 2）
 

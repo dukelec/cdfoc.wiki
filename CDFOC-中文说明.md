@@ -7,7 +7,7 @@
 git clone --recursive https://github.com/dukelec/cdfoc
 ```
 
-![cdfoc_motor](https://github.com/dukelec/cdfoc/assets/4454365/e7967841-ec13-45f5-a47a-a3401c0ec97f)
+<img width="2196" height="1200" alt="cdfoc_motor" src="https://github.com/user-attachments/assets/c7ad6fd6-b9b1-470b-b68d-01e8f33f13be" />
 
 
 ## 协议
@@ -50,7 +50,7 @@ CDBUS GUI 工具: https://github.com/dukelec/cdbus_gui
 
 波形调试：
 
-![plot](https://github.com/dukelec/cdfoc/assets/4454365/b8b988fe-8f74-4dad-b1a8-e43882bc9efb)
+<img width="1226" height="1814" alt="plot" src="https://github.com/user-attachments/assets/582c4ba6-fd94-425b-91c9-5873806bfe30" />
 
 
 ## 操作方法
